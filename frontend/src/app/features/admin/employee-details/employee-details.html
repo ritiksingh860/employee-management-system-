@@ -1,0 +1,27 @@
+<nav class="navbar navbar-dark px-3">
+  <a class="navbar-brand" routerLink="/admin/dashboard"><i class="bi bi-people-fill me-2"></i>EMS Admin</a>
+</nav>
+<main class="container py-4">
+  @if (error) { <div class="alert alert-danger">{{ error }}</div> }
+  @else if (!employee) { <div class="text-center py-5"><div class="spinner-border text-primary"></div></div> }
+  @else {
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <h1 class="h4 mb-0">{{ employee.firstName }} {{ employee.lastName }}</h1>
+        <a class="btn btn-primary" [routerLink]="['/admin/employees', employee.id, 'edit']"><i class="bi bi-pencil me-1"></i>Edit</a>
+      </div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-3">Employee Code</dt><dd class="col-sm-9">{{ employee.employeeCode }}</dd>
+          <dt class="col-sm-3">Email</dt><dd class="col-sm-9">{{ employee.email }}</dd>
+          <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">{{ employee.phone || '-' }}</dd>
+          <dt class="col-sm-3">Department</dt><dd class="col-sm-9">{{ employee.department || '-' }}</dd>
+          <dt class="col-sm-3">Designation</dt><dd class="col-sm-9">{{ employee.designation || '-' }}</dd>
+          <dt class="col-sm-3">Salary</dt><dd class="col-sm-9">{{ employee.salary ?? '-' }}</dd>
+          <dt class="col-sm-3">Joining Date</dt><dd class="col-sm-9">{{ employee.joiningDate }}</dd>
+          <dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ employee.status }}</dd>
+        </dl>
+      </div>
+    </div>
+  }
+</main>

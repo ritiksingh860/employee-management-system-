@@ -1,0 +1,27 @@
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eaf1f8 0%, #f8fafc 100%);
+  padding: 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  border-radius: 1rem;
+}
+
+.brand-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: white;
+  background: var(--ems-primary);
+  font-size: 1.5rem;
+}
+
+.btn-primary {
+  background: var(--ems-primary);
+  border-color: var(--ems-primary);
+}

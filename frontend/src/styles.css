@@ -1,0 +1,16 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  --ems-primary: #244c7a;
+  --ems-primary-dark: #173654;
+  --ems-accent: #3e78b2;
+  --ems-background: #f4f7fb;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ems-background);
+  font-family: "Segoe UI", Arial, sans-serif;
+}

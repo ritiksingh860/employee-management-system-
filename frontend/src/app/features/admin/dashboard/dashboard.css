@@ -1,0 +1,5 @@
+.navbar { background: var(--ems-primary); }
+.btn-primary { background: var(--ems-primary); border-color: var(--ems-primary); }
+.stat-card { border-radius: 12px; }
+.stat-card .card-body { position: relative; min-height: 130px; }
+.stat-icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; position: absolute; right: 16px; top: 16px; font-size: 1.25rem; }

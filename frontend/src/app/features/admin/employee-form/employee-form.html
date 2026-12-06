@@ -1,0 +1,37 @@
+<nav class="navbar navbar-dark px-3">
+  <a class="navbar-brand" routerLink="/admin/dashboard"><i class="bi bi-people-fill me-2"></i>EMS Admin</a>
+</nav>
+<main class="container py-4">
+  <div class="card border-0 shadow-sm mx-auto form-card">
+    <div class="card-header bg-white py-3">
+      <h1 class="h4 mb-0">{{ id ? 'Edit Employee' : 'Add Employee' }}</h1>
+    </div>
+    <div class="card-body p-4">
+      @if (error) { <div class="alert alert-danger">{{ error }}</div> }
+      @if (success) { <div class="alert alert-success">{{ success }}</div> }
+      @if (loading) {
+        <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">First Name</label><input class="form-control" formControlName="firstName"></div>
+            <div class="col-md-6"><label class="form-label">Last Name</label><input class="form-control" formControlName="lastName"></div>
+            <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" formControlName="email"></div>
+            <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" formControlName="phone"></div>
+            <div class="col-md-6"><label class="form-label">Department</label><input class="form-control" formControlName="department"></div>
+            <div class="col-md-6"><label class="form-label">Designation</label><input class="form-control" formControlName="designation"></div>
+            <div class="col-md-4"><label class="form-label">Salary</label><input type="number" class="form-control" formControlName="salary"></div>
+            <div class="col-md-4"><label class="form-label">Joining Date</label><input type="date" class="form-control" formControlName="joiningDate"></div>
+            <div class="col-md-4"><label class="form-label">Account Status</label>
+              <select class="form-select" formControlName="status"><option value="ACTIVE">ACTIVE</option><option value="INACTIVE">INACTIVE</option></select>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <a class="btn btn-outline-secondary" routerLink="/admin/employees">Cancel</a>
+            <button class="btn btn-primary" type="submit" [disabled]="form.invalid || loading">Save Employee</button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</main>

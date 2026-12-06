@@ -1,0 +1,60 @@
+<nav class="navbar navbar-dark px-3">
+  <a class="navbar-brand" routerLink="/admin/dashboard"><i class="bi bi-people-fill me-2"></i>EMS Admin</a>
+  <button class="btn btn-outline-light btn-sm" type="button" (click)="logout()"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+</nav>
+<main class="container-fluid px-3 px-lg-4 py-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Employees</h1>
+    <a class="btn btn-primary" routerLink="/admin/employees/new"><i class="bi bi-plus-lg me-1"></i>Add Employee</a>
+  </div>
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <div class="row g-2 mb-3">
+        <div class="col-md-5">
+          <input class="form-control" [(ngModel)]="search" (ngModelChange)="currentPage=0" placeholder="Search name, code, or email">
+        </div>
+        <div class="col-md-4">
+          <input class="form-control" [(ngModel)]="department" (ngModelChange)="currentPage=0" placeholder="Department">
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-outline-primary w-100" type="button" (click)="load()"><i class="bi bi-search me-1"></i>Search</button>
+        </div>
+      </div>
+      @if (loading) {
+        <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+      } @else if (!page?.content?.length) {
+        <div class="text-center py-5 text-secondary">No employees found</div>
+      } @else {
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead><tr><th>Employee ID</th><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              @for (employee of page?.content; track employee.id) {
+                <tr>
+                  <td>{{ employee.employeeCode }}</td>
+                  <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+                  <td>{{ employee.email }}</td>
+                  <td>{{ employee.department || '-' }}</td>
+                  <td>{{ employee.designation || '-' }}</td>
+                  <td><span class="badge" [class.text-bg-success]="employee.status==='ACTIVE'" [class.text-bg-secondary]="employee.status==='INACTIVE'">{{ employee.status }}</span></td>
+                  <td>
+                    <a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/admin/employees', employee.id]" title="View"><i class="bi bi-eye"></i></a>
+                    <a class="btn btn-sm btn-outline-secondary me-1" [routerLink]="['/admin/employees', employee.id, 'edit']" title="Edit"><i class="bi bi-pencil"></i></a>
+                    <button class="btn btn-sm btn-outline-danger" type="button" (click)="delete(employee.id)" title="Delete"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (page && page.totalPages > 1) {
+          <nav><ul class="pagination mb-0">
+            @for (p of pages(); track p) {
+              <li class="page-item" [class.active]="p===currentPage"><button class="page-link" type="button" (click)="goTo(p)">{{ p + 1 }}</button></li>
+            }
+          </ul></nav>
+        }
+      }
+    </div>
+  </div>
+</main>
