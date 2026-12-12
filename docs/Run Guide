@@ -1,35 +1,9 @@
-cp .env.example .env
+Build the images from the project root:
 
-docker compose up -d postgres
+```bash
+docker build -t ems-database:17 ./database
+docker build -t ems-backend:latest ./backend
+docker build -t ems-frontend:latest ./frontend
+```
 
-cd employee-management-system/backend
-set -a
-source ../.env
-set +a
-mvn spring-boot:run
-
-cd employee-management-system/frontend
-npm start
-
-
-cd employee-management-system
-docker exec -it ems-postgres psql -U employee_app -d employee_management
-
-SELECT * FROM employees;
-
-
-
-Admin
-user : admin
-pass : Admin!@123
-
-user
-user : emp001
-pass : Rajveer#@123
-
-
-docker setups and run
-run
-docker compose up --build -d
-stop
-docker compose down
+Create a network and data volume, then start the services individually. Use the full environment setup and run commands in the root `README.md`.
